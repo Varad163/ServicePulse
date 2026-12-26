@@ -1,0 +1,118 @@
+@import "tailwindcss";
+body {
+  background: #f6f8fb;
+  color: #17243b;
+  font:
+    14px Arial,
+    sans-serif;
+}
+button,
+select,
+input {
+  cursor: pointer;
+}
+button:hover {
+  filter: brightness(0.94);
+}
+input,
+select {
+  min-width: 0;
+}
+th,
+td {
+  padding: 15px 20px;
+  text-align: right;
+  white-space: nowrap;
+  border-top: 1px solid #edf0f5;
+}
+th {
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 12px;
+}
+td:first-child,
+th:first-child {
+  text-align: left;
+}
+h2 {
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.4px;
+}
+@media (max-width: 1023px) {
+  th,
+  td {
+    padding: 6px 8px;
+  }
+  th {
+    padding-block: 14px;
+  }
+  main button,
+  .filters select,
+  .filters input {
+    min-height: 44px;
+  }
+  .filters > * {
+    padding-block: 0;
+  }
+}
+@media (max-width: 767px) {
+  .filters {
+    width: 100%;
+  }
+  .filters > * {
+    padding-inline: 6px;
+  }
+  .filters svg {
+    display: none;
+  }
+  .filters > div {
+    grid-column: 1/-1;
+    justify-content: space-between;
+  }
+  .filters label select {
+    width: 100%;
+  }
+  thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    overflow: hidden;
+  }
+  table,
+  tbody {
+    display: block;
+  }
+  tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px 16px;
+    border-top: 1px solid #e2e8f0;
+  }
+  td {
+    padding: 0;
+    border: none;
+  }
+  td:nth-child(odd) {
+    text-align: left;
+  }
+  td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 12px;
+    color: #52637a;
+    margin-bottom: 3px;
+  }
+  td:last-child {
+    grid-column: 1/-1;
+    display: flex;
+    gap: 6px;
+    align-items: baseline;
+  }
+  main label:has(input[aria-label="Search table"]) {
+    width: 100%;
+    font-size: 16px;
+  }
+}
